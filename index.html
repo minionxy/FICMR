@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FICMR 2026 — FISAT Business School International Conference on Management Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #0a0f1e;
+    --navy: #0d1b3e;
+    --blue: #1a3a6e;
+    --accent: #c8a84b;
+    --gold-light: #e8c97a;
+    --silver: #b8c5d6;
+    --white: #f5f3ee;
+    --offwhite: #ede9e1;
+    --text: #d6d0c4;
+    --muted: #7a8aa0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE TEXTURE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,15,30,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(8px);
+    transition: background 0.3s;
+  }
+
+  nav.scrolled {
+    background: rgba(10,15,30,0.97);
+    border-bottom: 1px solid rgba(200,168,75,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--white);
+    font-weight: 300;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--silver);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(26,58,110,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(200,168,75,0.08) 0%, transparent 50%),
+      linear-gradient(135deg, #060b17 0%, #0d1b3e 50%, #060b17 100%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(200,168,75,0.4);
+    color: var(--accent);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 8px 24px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 300;
+    color: var(--silver);
+    margin-bottom: 50px;
+    letter-spacing: 0.03em;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-bottom: 60px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .hero-meta-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, rgba(200,168,75,0.3), transparent);
+    align-self: center;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--deep);
+    padding: 14px 36px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    border: 1px solid rgba(200,168,75,0.4);
+    color: var(--accent);
+    padding: 14px 36px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(200,168,75,0.08);
+    border-color: var(--accent);
+  }
+
+  /* ---- COUNTDOWN ---- */
+  #countdown-section {
+    background: linear-gradient(to right, rgba(200,168,75,0.06), rgba(26,58,110,0.15), rgba(200,168,75,0.06));
+    border-top: 1px solid rgba(200,168,75,0.1);
+    border-bottom: 1px solid rgba(200,168,75,0.1);
+    padding: 50px 60px;
+  }
+
+  .countdown-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .countdown-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 24px;
+  }
+
+  .countdown-unit {
+    text-align: center;
+    min-width: 90px;
+  }
+
+  .countdown-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .countdown-unit-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .countdown-colon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: rgba(200,168,75,0.3);
+    padding-bottom: 18px;
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 100px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--silver);
+    line-height: 1.75;
+    max-width: 680px;
+  }
+
+  /* ---- ABOUT ---- */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .about-card {
+    background: linear-gradient(135deg, rgba(26,58,110,0.15) 0%, rgba(200,168,75,0.04) 100%);
+    border: 1px solid rgba(200,168,75,0.1);
+    padding: 40px;
+    position: relative;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 60px;
+    background: var(--accent);
+  }
+
+  .about-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .about-card p {
+    font-size: 0.93rem;
+    line-height: 1.8;
+    color: var(--silver);
+  }
+
+  .sdg-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .sdg-tag {
+    border: 1px solid rgba(200,168,75,0.3);
+    padding: 5px 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  /* ---- TRACKS ---- */
+  #tracks {
+    background: linear-gradient(to bottom, rgba(13,27,62,0.3), transparent);
+    max-width: 100%;
+    padding: 100px 60px;
+  }
+
+  #tracks > * { max-width: 1300px; margin-left: auto; margin-right: auto; }
+
+  .tracks-header {
+    max-width: 1300px;
+    margin: 0 auto 60px;
+  }
+
+  .tracks-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 2px;
+  }
+
+  .track-card {
+    background: rgba(13,27,62,0.4);
+    border: 1px solid rgba(200,168,75,0.08);
+    padding: 36px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .track-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .track-card:hover {
+    background: rgba(26,58,110,0.35);
+    border-color: rgba(200,168,75,0.25);
+  }
+
+  .track-card:hover::after { transform: scaleX(1); }
+
+  .track-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(200,168,75,0.12);
+    position: absolute;
+    top: 16px; right: 24px;
+    line-height: 1;
+  }
+
+  .track-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+
+  .track-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .track-themes {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .track-card.open .track-themes { display: flex; }
+
+  .track-theme-item {
+    font-size: 0.8rem;
+    color: var(--silver);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(200,168,75,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .track-theme-item::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .track-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .track-toggle-arrow {
+    transition: transform 0.3s;
+  }
+
+  .track-card.open .track-toggle-arrow { transform: rotate(180deg); }
+
+  /* ---- DATES ---- */
+  #dates {
+    padding: 100px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .timeline {
+    margin-top: 60px;
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), rgba(200,168,75,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 28px 0 28px 40px;
+    border-bottom: 1px solid rgba(200,168,75,0.06);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -5px; top: 32px;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border: 2px solid var(--deep);
+    border-radius: 50%;
+  }
+
+  .timeline-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .timeline-event {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .timeline-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ---- REGISTRATION ---- */
+  #registration {
+    background: linear-gradient(135deg, rgba(13,27,62,0.5) 0%, rgba(10,15,30,0.8) 100%);
+    border-top: 1px solid rgba(200,168,75,0.1);
+    border-bottom: 1px solid rgba(200,168,75,0.1);
+    max-width: 100%;
+    padding: 100px 60px;
+  }
+
+  #registration > * { max-width: 1300px; margin-left: auto; margin-right: auto; }
+
+  .reg-header { max-width: 1300px; margin: 0 auto 60px; }
+
+  .reg-table-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(200,168,75,0.15);
+  }
+
+  .reg-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .reg-table thead tr {
+    background: rgba(200,168,75,0.12);
+  }
+
+  .reg-table th {
+    padding: 18px 28px;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: left;
+    font-weight: 500;
+  }
+
+  .reg-table td {
+    padding: 18px 28px;
+    font-size: 0.93rem;
+    color: var(--silver);
+    border-bottom: 1px solid rgba(200,168,75,0.06);
+  }
+
+  .reg-table tr:last-child td { border-bottom: none; }
+
+  .reg-table tr:hover td { background: rgba(200,168,75,0.04); }
+
+  .reg-fee {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .reg-notes {
+    max-width: 900px;
+    margin: 32px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .reg-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .reg-note::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ---- AWARDS ---- */
+  #awards .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+  }
+
+  .award-card {
+    background: linear-gradient(135deg, rgba(200,168,75,0.06) 0%, rgba(26,58,110,0.12) 100%);
+    border: 1px solid rgba(200,168,75,0.15);
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .award-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,168,75,0.4);
+  }
+
+  .award-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(200,168,75,0.1) 0%, transparent 70%);
+  }
+
+  .award-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+
+  .award-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .award-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .award-amount span {
+    font-size: 1rem;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  /* ---- PUBLICATION ---- */
+  .publication-highlight {
+    background: linear-gradient(135deg, rgba(26,58,110,0.2), rgba(200,168,75,0.06));
+    border: 1px solid rgba(200,168,75,0.15);
+    padding: 50px;
+    text-align: center;
+    margin-top: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .publication-highlight::before {
+    content: '"';
+    position: absolute;
+    top: -30px; left: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15rem;
+    color: rgba(200,168,75,0.04);
+    line-height: 1;
+  }
+
+  .pub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .pub-desc {
+    color: var(--silver);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .pub-badges {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .pub-badge {
+    border: 1px solid rgba(200,168,75,0.35);
+    padding: 8px 20px;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ---- SUBMISSION ---- */
+  .submission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 60px;
+  }
+
+  .sub-card {
+    background: rgba(13,27,62,0.4);
+    border: 1px solid rgba(200,168,75,0.1);
+    padding: 36px;
+    transition: border-color 0.3s;
+  }
+
+  .sub-card:hover { border-color: rgba(200,168,75,0.3); }
+
+  .sub-type {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .sub-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .sub-words {
+    font-size: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .sub-detail {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ---- COMMITTEE ---- */
+  #committee .committee-sections {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .committee-group {
+    border-left: 2px solid rgba(200,168,75,0.2);
+    padding-left: 30px;
+  }
+
+  .committee-role {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .committee-members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .committee-member {
+    background: rgba(13,27,62,0.5);
+    border: 1px solid rgba(200,168,75,0.08);
+    padding: 12px 20px;
+    font-size: 0.85rem;
+    color: var(--silver);
+    transition: all 0.2s;
+  }
+
+  .committee-member:hover {
+    border-color: rgba(200,168,75,0.25);
+    color: var(--white);
+  }
+
+  .committee-member small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* ---- KEYNOTE ---- */
+  .keynote-placeholder {
+    background: rgba(13,27,62,0.3);
+    border: 1px dashed rgba(200,168,75,0.2);
+    padding: 60px;
+    text-align: center;
+    margin-top: 60px;
+  }
+
+  .keynote-placeholder h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  .keynote-placeholder p {
+    font-size: 0.85rem;
+    color: rgba(122,138,160,0.6);
+  }
+
+  /* ---- CONTACT ---- */
+  #contact {
+    background: var(--navy);
+    max-width: 100%;
+    padding: 100px 60px;
+    border-top: 1px solid rgba(200,168,75,0.1);
+  }
+
+  #contact > * { max-width: 1300px; margin-left: auto; margin-right: auto; }
+
+  .contact-header { max-width: 1300px; margin: 0 auto 60px; }
+
+  .contact-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+
+  .contact-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .contact-item-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .contact-item-value {
+    font-size: 0.95rem;
+    color: var(--silver);
+    line-height: 1.6;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(10,15,30,0.6);
+    border: 1px solid rgba(200,168,75,0.12);
+    color: var(--white);
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(200,168,75,0.4);
+  }
+
+  .form-group select option { background: var(--deep); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid rgba(200,168,75,0.08);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 100%;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+  }
+
+  .footer-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, #tracks, #registration, #contact { padding: 60px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-meta { gap: 24px; }
+    .hero-divider { display: none; }
+    #about .about-grid { grid-template-columns: 1fr; gap: 30px; }
+    .tracks-grid { grid-template-columns: 1fr; }
+    .submission-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 30px 24px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">FICMR <span>2026</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#tracks">Tracks</a></li>
+    <li><a href="#dates">Dates</a></li>
+    <li><a href="#registration">Register</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#committee">Committee</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">FISAT Business School Presents</div>
+    <h1 class="hero-title">
+      International Conference on<br><em>Management Research</em>
+    </h1>
+    <p class="hero-subtitle">
+      Integrating Sustainability Across All Disciplines of Management
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Date</div>
+        <div class="hero-meta-value">Dec 17–18, 2026</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Venue</div>
+        <div class="hero-meta-value">FISAT, Angamaly</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Format</div>
+        <div class="hero-meta-value">Hybrid</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#dates" class="btn-primary"><span>Submit Paper</span></a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div id="countdown-section">
+  <div class="countdown-wrap">
+    <div class="countdown-label">Conference begins in</div>
+    <div class="countdown-unit">
+      <span class="countdown-num" id="cd-days">000</span>
+      <div class="countdown-unit-label">Days</div>
+    </div>
+    <div class="countdown-colon">:</div>
+    <div class="countdown-unit">
+      <span class="countdown-num" id="cd-hours">00</span>
+      <div class="countdown-unit-label">Hours</div>
+    </div>
+    <div class="countdown-colon">:</div>
+    <div class="countdown-unit">
+      <span class="countdown-num" id="cd-mins">00</span>
+      <div class="countdown-unit-label">Minutes</div>
+    </div>
+    <div class="countdown-colon">:</div>
+    <div class="countdown-unit">
+      <span class="countdown-num" id="cd-secs">00</span>
+      <div class="countdown-unit-label">Seconds</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">About the Conference</div>
+  <h2 class="section-title">Redefining Managerial<br>Success Through Sustainability</h2>
+  <p class="section-lead">
+    FICMR 2026 is a premier global forum bringing together leading academics, researchers, policymakers, and practitioners to foster comprehensive dialogue on integrating sustainable practices across all core disciplines of management.
+  </p>
+  <div class="about-grid reveal">
+    <div class="about-card">
+      <div class="about-card-title">Our Objective</div>
+      <p>To foster dialogue and knowledge-sharing on sustainable practices across all areas of management, bringing together academics, researchers, policymakers, entrepreneurs, and practitioners to redefine managerial success through the lens of sustainability.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-title">Our Vision</div>
+      <p>How can management theories and practices be fundamentally reshaped across all functional areas to embed sustainability as a key driver of organizational success and resilience? Aligned with the UN Sustainable Development Goals.</p>
+      <div class="sdg-tags">
+        <div class="sdg-tag">SDG 8 — Decent Work</div>
+        <div class="sdg-tag">SDG 12 — Responsible Consumption</div>
+        <div class="sdg-tag">SDG 13 — Climate Action</div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-title">About FISAT</div>
+      <p>Established in 2002, the Federal Institute of Science And Technology (FISAT) is a distinguished private self-financing engineering college sponsored by the Federal Bank Officers' Association Educational Society (FBOAES), affiliated with APJ Abdul Kalam Technological University (KTU).</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-title">FISAT Business School</div>
+      <p>The FISAT Business School (FBS) is the management wing of the institute, offering a comprehensive MBA program. FBS develops ethical and dynamic business leaders, with focus on sustainability, innovation, and corporate governance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKS -->
+<div id="tracks">
+  <div class="tracks-header reveal">
+    <div class="section-tag">Conference Tracks</div>
+    <h2 class="section-title">Five Core Research Tracks</h2>
+    <p class="section-lead">We welcome original, unpublished research papers, case studies, and articles across five interdisciplinary tracks. Click any track to explore sub-themes.</p>
+  </div>
+  <div class="tracks-grid">
+
+    <div class="track-card" onclick="toggleTrack(this)">
+      <div class="track-number">01</div>
+      <div class="track-icon">📊</div>
+      <div class="track-title">Marketing, International Business & Strategy</div>
+      <div class="track-themes">
+        <div class="track-theme-item">Eco-Branding and Green Positioning Strategies</div>
+        <div class="track-theme-item">Consumer Psychology in Sustainable Product Adoption</div>
+        <div class="track-theme-item">Digital and Social Media for Environmental Advocacy</div>
+        <div class="track-theme-item">Building Trust through Transparency in Green Claims</div>
+        <div class="track-theme-item">Influence of Gen Z and Millennials on Green Marketing Trends</div>
+        <div class="track-theme-item">Measuring Effectiveness of Green Marketing Campaigns</div>
+        <div class="track-theme-item">Cross-National Strategies for Achieving Sustainability</div>
+        <div class="track-theme-item">Sustainable Business Practices in Emerging Economies</div>
+        <div class="track-theme-item">Strategic Alliances for Sustainable Innovation</div>
+        <div class="track-theme-item">Global Competition and Sustainability-Driven Innovation</div>
+      </div>
+      <div class="track-toggle">
+        <span>View Sub-themes</span>
+        <span class="track-toggle-arrow">▾</span>
+      </div>
+    </div>
+
+    <div class="track-card" onclick="toggleTrack(this)">
+      <div class="track-number">02</div>
+      <div class="track-icon">💰</div>
+      <div class="track-title">Sustainable Finance & Investment</div>
+      <div class="track-themes">
+        <div class="track-theme-item">ESG Integration in Investment Portfolios</div>
+        <div class="track-theme-item">Green Bonds: Trends, Opportunities, and Investor Appetite</div>
+        <div class="track-theme-item">Role of Development Finance Institutions in Promoting Sustainability</div>
+        <div class="track-theme-item">Sustainable Banking and Financial Inclusion</div>
+        <div class="track-theme-item">Corporate Finance Strategies for Carbon Neutrality</div>
+        <div class="track-theme-item">Innovations in FinTech for Sustainable Development</div>
+      </div>
+      <div class="track-toggle">
+        <span>View Sub-themes</span>
+        <span class="track-toggle-arrow">▾</span>
+      </div>
+    </div>
+
+    <div class="track-card" onclick="toggleTrack(this)">
+      <div class="track-number">03</div>
+      <div class="track-icon">🌱</div>
+      <div class="track-title">Green Human Resource Management</div>
+      <div class="track-themes">
+        <div class="track-theme-item">Green Human Resource Management Practices</div>
+        <div class="track-theme-item">Sustainability-Oriented Employee Engagement Programs</div>
+        <div class="track-theme-item">Building a Culture of Environmental Responsibility</div>
+        <div class="track-theme-item">Diversity and Inclusion in Green Workplaces</div>
+        <div class="track-theme-item">HR Strategies for Remote Work and Carbon Footprint Reduction</div>
+        <div class="track-theme-item">Sustainable Talent Acquisition and Retention Practices</div>
+        <div class="track-theme-item">Evaluating Sustainability KPIs in Performance Appraisal</div>
+        <div class="track-theme-item">Mental Health and Well-being in Sustainable Work Environments</div>
+      </div>
+      <div class="track-toggle">
+        <span>View Sub-themes</span>
+        <span class="track-toggle-arrow">▾</span>
+      </div>
+    </div>
+
+    <div class="track-card" onclick="toggleTrack(this)">
+      <div class="track-number">04</div>
+      <div class="track-icon">⚙️</div>
+      <div class="track-title">Sustainable Operations, Technology & Analytics</div>
+      <div class="track-themes">
+        <div class="track-theme-item">Green Logistics and Sustainable Transportation Models</div>
+        <div class="track-theme-item">Sustainable Procurement and Supplier Development</div>
+        <div class="track-theme-item">Circular Supply Chains: Theory and Implementation</div>
+        <div class="track-theme-item">Digital Twins and Smart Manufacturing for Sustainability</div>
+        <div class="track-theme-item">Waste Minimization and Reverse Logistics</div>
+        <div class="track-theme-item">Renewable Energy Integration in Operations</div>
+        <div class="track-theme-item">Big Data for Monitoring Environmental Impact</div>
+        <div class="track-theme-item">AI for Climate Forecasting and Resource Optimization</div>
+        <div class="track-theme-item">Sustainable IT Infrastructure and Data Center Efficiency</div>
+        <div class="track-theme-item">Business Intelligence Tools for ESG Reporting</div>
+        <div class="track-theme-item">IoT-Enabled Smart Grids and Sustainable Utilities</div>
+        <div class="track-theme-item">Digital Transformation for Net Zero Business Goals</div>
+      </div>
+      <div class="track-toggle">
+        <span>View Sub-themes</span>
+        <span class="track-toggle-arrow">▾</span>
+      </div>
+    </div>
+
+    <div class="track-card" onclick="toggleTrack(this)">
+      <div class="track-number">05</div>
+      <div class="track-icon">🌍</div>
+      <div class="track-title">Entrepreneurship, Policy & Governance</div>
+      <div class="track-themes">
+        <div class="track-theme-item">Eco-Entrepreneurship: Challenges and Opportunities</div>
+        <div class="track-theme-item">Innovation in Waste-to-Wealth Business Models</div>
+        <div class="track-theme-item">Financing Challenges for Green Startups</div>
+        <div class="track-theme-item">Role of Academia in Promoting Sustainable Entrepreneurship</div>
+        <div class="track-theme-item">Social Innovation and Bottom-of-the-Pyramid Solutions</div>
+        <div class="track-theme-item">Youth Entrepreneurship and Environmental Stewardship</div>
+        <div class="track-theme-item">Gender and Green Innovation: Women as Change Agents</div>
+        <div class="track-theme-item">Role of Leadership in Driving Organizational Sustainability</div>
+        <div class="track-theme-item">Measuring Impact of CSR Policies on Community Development</div>
+        <div class="track-theme-item">Public–Private Partnerships for Green Infrastructure Projects</div>
+        <div class="track-theme-item">Ethics and Strategic Decision-Making in Sustainability</div>
+        <div class="track-theme-item">Integrating SDGs into Business School Curricula and Research</div>
+      </div>
+      <div class="track-toggle">
+        <span>View Sub-themes</span>
+        <span class="track-toggle-arrow">▾</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUBMISSION -->
+<section id="submission">
+  <div class="section-tag reveal">Submission Guidelines</div>
+  <h2 class="section-title reveal">Call for Papers</h2>
+  <p class="section-lead reveal">We invite original, unpublished research papers, case studies, and articles from academics, researchers, policymakers, and practitioners. An author may submit a maximum of two papers.</p>
+  <div class="submission-grid reveal">
+    <div class="sub-card">
+      <div class="sub-type">Submission Type 01</div>
+      <div class="sub-name">Extended Abstract</div>
+      <div class="sub-words">1,000–1,500 <span style="font-size:1rem;color:var(--muted);font-family:'DM Sans',sans-serif">words</span></div>
+      <div class="sub-detail">MS Word format. Suitable for preliminary research and initial idea presentations. Must follow the conference formatting guidelines.</div>
+    </div>
+    <div class="sub-card">
+      <div class="sub-type">Submission Type 02</div>
+      <div class="sub-name">Full Paper</div>
+      <div class="sub-words">5,000–7,000 <span style="font-size:1rem;color:var(--muted);font-family:'DM Sans',sans-serif">words</span></div>
+      <div class="sub-detail">MS Word format. Required to be eligible for conference awards. Selected papers will be published in Scopus and WoS indexed journals.</div>
+    </div>
+  </div>
+  <div class="publication-highlight reveal">
+    <div class="pub-title">Publication Opportunities</div>
+    <p class="pub-desc">Selected high-quality papers will be published in an edited book by a prestigious international publisher, as well as in internationally indexed journals.</p>
+    <div class="pub-badges">
+      <div class="pub-badge">Scopus Indexed Journals</div>
+      <div class="pub-badge">WoS Indexed Journals</div>
+      <div class="pub-badge">Edited Book — International Publisher</div>
+    </div>
+  </div>
+</section>
+
+<!-- DATES -->
+<section id="dates">
+  <div class="section-tag reveal">Important Dates</div>
+  <h2 class="section-title reveal">Conference Timeline</h2>
+  <p class="section-lead reveal">Mark these key deadlines to ensure your participation. All submissions must be made through the official conference portal.</p>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">June 20, 2026</div>
+      <div class="timeline-event">Abstract Submission Deadline</div>
+      <div class="timeline-note">Submit your 1,000–1,500 word extended abstract in MS Word format</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">July 15, 2026</div>
+      <div class="timeline-event">Full Paper Submission Deadline</div>
+      <div class="timeline-note">Submit your complete 5,000–7,000 word paper for peer review</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">August 30, 2026</div>
+      <div class="timeline-event">Notification of Acceptance</div>
+      <div class="timeline-note">Authors will be notified about acceptance decisions and reviewer feedback</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">November 5, 2026</div>
+      <div class="timeline-event">Early Bird Registration Ends</div>
+      <div class="timeline-note">Avail discounted registration rates before this date</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">November 25, 2026</div>
+      <div class="timeline-event">Last Date for Registration</div>
+      <div class="timeline-note">Final deadline for all delegates to complete their registration</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--gold-light); width:14px; height:14px; left:-7px;"></div>
+      <div class="timeline-date" style="color:var(--gold-light)">December 17–18, 2026</div>
+      <div class="timeline-event" style="font-size:1.5rem; color: var(--white)">🎓 Conference Days</div>
+      <div class="timeline-note">FISAT Business School, Hormis Nagar, Angamaly, Kerala</div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<div id="registration">
+  <div class="reg-header reveal">
+    <div class="section-tag">Registration</div>
+    <h2 class="section-title">Secure Your Spot</h2>
+    <p class="section-lead">Competitive registration rates for all categories. The fee includes conference kit, access to all sessions, lunch, and refreshments.</p>
+  </div>
+  <div class="reg-table-wrap reveal">
+    <table class="reg-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Early Bird (Until Nov 5)</th>
+          <th>Standard (Until Nov 25)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Corporate Delegates</td>
+          <td class="reg-fee">₹ 3,500</td>
+          <td class="reg-fee" style="color:var(--muted)">₹ 4,000*</td>
+        </tr>
+        <tr>
+          <td>Academicians / Faculty</td>
+          <td class="reg-fee">₹ 2,000</td>
+          <td class="reg-fee" style="color:var(--muted)">₹ 2,500*</td>
+        </tr>
+        <tr>
+          <td>Research Scholars / Students</td>
+          <td class="reg-fee">₹ 1,500</td>
+          <td class="reg-fee" style="color:var(--muted)">₹ 2,000*</td>
+        </tr>
+        <tr>
+          <td>International Delegates</td>
+          <td class="reg-fee">$ 175</td>
+          <td class="reg-fee" style="color:var(--muted)">$ 200*</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="reg-notes reveal">
+    <div class="reg-note">The registration fee is inclusive of GST and covers the conference kit, access to all sessions, lunch, and refreshments.</div>
+    <div class="reg-note">The registration fee is non-refundable.</div>
+    <div class="reg-note">For students and research scholars, a valid ID card from their institution is required for registration.</div>
+    <div class="reg-note">* Standard rates are indicative. Please contact the secretariat for confirmation.</div>
+  </div>
+</div>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-tag reveal">Recognition</div>
+  <h2 class="section-title reveal">Conference Awards</h2>
+  <p class="section-lead reveal">Based on recommendations by a jury panel, the following cash awards will be presented to outstanding conference participants. Full paper submission is mandatory for award eligibility.</p>
+  <div class="awards-grid reveal">
+    <div class="award-card">
+      <div class="award-icon">🏆</div>
+      <div class="award-title">Overall Best Paper Award</div>
+      <div class="award-amount">₹ 10,000 <span>cash prize</span></div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🎓</div>
+      <div class="award-title">Best Research Scholar Award</div>
+      <div class="award-amount">₹ 5,000 <span>cash prize</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- KEYNOTE -->
+<section id="keynote">
+  <div class="section-tag reveal">Keynote Speakers</div>
+  <h2 class="section-title reveal">Esteemed Speakers & Panelists</h2>
+  <p class="section-lead reveal">World-renowned experts will deliver keynote addresses and lead panel discussions on the frontiers of sustainable management research.</p>
+  <div class="keynote-placeholder reveal">
+    <h3>🎤 Keynote Speaker Details Coming Soon</h3>
+    <p>Details of our distinguished keynote speakers and expert panelists will be announced shortly.<br>Follow us at ficmr.fisat.ac.in for updates.</p>
+  </div>
+</section>
+
+<!-- COMMITTEE -->
+<section id="committee">
+  <div class="section-tag reveal">Organizing Committee</div>
+  <h2 class="section-title reveal">Distinguished Organizers</h2>
+  <p class="section-lead reveal">Meet the distinguished faculty and leaders organizing FICMR 2026.</p>
+  <div class="committee-sections reveal">
+
+    <div class="committee-group">
+      <div class="committee-role">Patron</div>
+      <div class="committee-members">
+        <div class="committee-member">Mr. Shimith P. R.<small>Chairman, FISAT Governing Body</small></div>
+        <div class="committee-member">Dr. Jacob Thomas V.<small>Principal, FISAT</small></div>
+        <div class="committee-member">Dr. Mini P. R.<small>Vice Principal, FISAT</small></div>
+        <div class="committee-member">Dr. Unni Kartha G.<small>Dean Academic, FISAT</small></div>
+      </div>
+    </div>
+
+    <div class="committee-group">
+      <div class="committee-role">General Convener</div>
+      <div class="committee-members">
+        <div class="committee-member">Dr. Elizabeth George<small>Director, FISAT Business School</small></div>
+      </div>
+    </div>
+
+    <div class="committee-group">
+      <div class="committee-role">Program Convener</div>
+      <div class="committee-members">
+        <div class="committee-member">Dr. Sindhu George<small>Associate Professor, FISAT Business School</small></div>
+        <div class="committee-member">Mr. Praveen V.<small>Assistant Professor, FISAT Business School</small></div>
+      </div>
+    </div>
+
+    <div class="committee-group">
+      <div class="committee-role">Chief Editor — Post-Conference Publication</div>
+      <div class="committee-members">
+        <div class="committee-member">Prof. (Dr.) Justin Paul<small>Professor, University of Puerto Rico, USA</small></div>
+        <div class="committee-member">Dr. Elizabeth George<small>Director, FISAT Business School</small></div>
+        <div class="committee-member">Dr. Anoo Anna Anthony<small>Professor, FISAT Business School</small></div>
+        <div class="committee-member">Dr. Sindhu George<small>Associate Professor, FISAT Business School</small></div>
+        <div class="committee-member">Mr. Praveen V.<small>Assistant Professor, FISAT Business School</small></div>
+      </div>
+    </div>
+
+    <div class="committee-group">
+      <div class="committee-role">Student Convener</div>
+      <div class="committee-members">
+        <div class="committee-member">Ms. Nisha Rajan<small>S3 MBA Student, FISAT Business School</small></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-header reveal">
+    <div class="section-tag">Contact Us</div>
+    <h2 class="section-title">Get in Touch</h2>
+    <p class="section-lead">Reach out to the conference secretariat for queries about submissions, registration, or general information.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info-block reveal">
+      <div>
+        <div class="contact-item-label">Mailing Address</div>
+        <div class="contact-item-value">
+          FISAT Business School<br>
+          Hormis Nagar, Mookkannoor<br>
+          Angamaly, Kerala<br>
+          India — 683577
+        </div>
+      </div>
+      <div>
+        <div class="contact-item-label">Email</div>
+        <div class="contact-item-value">ficmr@fisat.ac.in</div>
+      </div>
+      <div>
+        <div class="contact-item-label">Website</div>
+        <div class="contact-item-value">ficmr.fisat.ac.in</div>
+      </div>
+      <div>
+        <div class="contact-item-label">About the Institution</div>
+        <div class="contact-item-value" style="font-size:0.85rem; line-height:1.7">
+          Affiliated with APJ Abdul Kalam Technological University (KTU), FISAT is renowned for its academic excellence, state-of-the-art infrastructure, and strong industry connections.
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select>
+          <option value="">Select your category</option>
+          <option>Academic / Faculty</option>
+          <option>Research Scholar</option>
+          <option>Student</option>
+          <option>Corporate Delegate</option>
+          <option>International Delegate</option>
+          <option>Policymaker / Practitioner</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Query</label>
+        <textarea rows="4" placeholder="Write your message here..."></textarea>
+      </div>
+      <button class="btn-primary" style="border:none;cursor:pointer;" onclick="handleContactSubmit(this)">
+        <span>Send Message</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">FICMR 2026</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#tracks">Tracks</a>
+    <a href="#dates">Dates</a>
+    <a href="#registration">Register</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 FISAT Business School · ficmr.fisat.ac.in</div>
+</footer>
+
+<script>
+  // ---- NAVBAR SCROLL ----
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ---- COUNTDOWN ----
+  function updateCountdown() {
+    const target = new Date('2026-12-17T09:00:00');
+    const now = new Date();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '000';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ---- TRACK TOGGLE ----
+  function toggleTrack(card) {
+    card.classList.toggle('open');
+    const toggle = card.querySelector('.track-toggle span:first-child');
+    toggle.textContent = card.classList.contains('open') ? 'Hide Sub-themes' : 'View Sub-themes';
+  }
+
+  // ---- SCROLL REVEAL ----
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // ---- CONTACT FORM ----
+  function handleContactSubmit(btn) {
+    btn.querySelector('span').textContent = '✓ Message Sent!';
+    btn.style.background = '#2d6a4f';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.querySelector('span').textContent = 'Send Message';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 3000);
+  }
+</script>
+</body>
+</html>
